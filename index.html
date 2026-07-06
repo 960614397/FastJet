@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastJet Connected — Africa's Smart Airline MVNO</title>
+<style>
+  :root {
+    --orange: #FF6600;
+    --orange-light: #FF8533;
+    --orange-dim: #cc5200;
+    --charcoal: #1A1A1A;
+    --charcoal2: #242424;
+    --charcoal3: #2e2e2e;
+    --white: #ffffff;
+    --off-white: #f8f8f8;
+    --light-gray: #f2f2f2;
+    --mid-gray: #cccccc;
+    --text: #1a1a1a;
+    --text-mid: #444444;
+    --text-light: #777777;
+    --border: #e0e0e0;
+    --green: #22c55e;
+    --blue: #3b82f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--charcoal);
+    border-bottom: 3px solid var(--orange);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--orange);
+    white-space: nowrap;
+    margin-right: 20px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 14px 12px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  nav a:hover { color: var(--orange); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--orange);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 86px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero-sub {
+    font-size: 20px;
+    color: #aaa;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .hero-quote {
+    font-size: 15px;
+    color: var(--orange);
+    font-style: italic;
+    margin-bottom: 44px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-stat {
+    background: var(--charcoal2);
+    border: 1px solid #333;
+    border-top: 3px solid var(--orange);
+    padding: 20px 28px;
+    min-width: 160px;
+  }
+  .hero-stat-val {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 70px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  section.full-bleed {
+    max-width: none;
+    padding: 70px 0;
+  }
+  section.full-bleed .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .section-dark {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+  .section-gray { background: var(--light-gray); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  p { margin-bottom: 14px; color: var(--text-mid); }
+  .lead { font-size: 17px; color: var(--text-mid); margin-bottom: 28px; }
+  .dark-text { color: #ccc; }
+  .dark-text p { color: #bbb; }
+
+  /* ── GRID HELPERS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    section { padding: 50px 20px; }
+    .hero { padding: 50px 20px; }
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--orange);
+    padding: 24px;
+    border-radius: 2px;
+  }
+  .card-dark {
+    background: var(--charcoal2);
+    border: 1px solid #333;
+    border-top: 4px solid var(--orange);
+    padding: 24px;
+  }
+  .card-stat {
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .stat-val {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── TABLES ── */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .tbl th {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tbl th.orange { background: var(--orange); }
+  .tbl td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .tbl tr:nth-child(even) td { background: var(--light-gray); }
+  .tbl tr:hover td { background: #fff3eb; }
+  .tbl .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+  .badge-orange { background: var(--orange); color: white; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-gray { background: #f3f4f6; color: #374151; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+  .divider-orange {
+    height: 3px;
+    background: var(--orange);
+    width: 60px;
+    margin-bottom: 24px;
+  }
+
+  /* ── PILL TAGS ── */
+  .pill {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #fff3eb;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    margin: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── FEATURE LIST ── */
+  .feat-list { list-style: none; }
+  .feat-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .feat-list li::before {
+    content: '✈';
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feat-list.dark li { color: #bbb; border-color: #333; }
+  .feat-list.dark li::before { color: var(--orange); }
+
+  /* ── NUMBERED LIST ── */
+  .num-list { list-style: none; counter-reset: num; }
+  .num-list li {
+    counter-increment: num;
+    padding: 16px 0 16px 52px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .num-list li::before {
+    content: counter(num, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .num-list li strong { display: block; margin-bottom: 4px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--orange);
+    border-radius: 50%;
+  }
+  .tl-week {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .tl-title { font-weight: 700; margin-bottom: 3px; }
+  .tl-desc { font-size: 13px; color: var(--text-light); }
+
+  /* ── CVP MOCKUP ── */
+  .phone-mockup {
+    background: var(--charcoal);
+    border: 2px solid #444;
+    border-radius: 28px;
+    padding: 20px 16px;
+    max-width: 280px;
+    margin: 0 auto;
+    font-size: 13px;
+    color: var(--white);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .phone-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 11px;
+    color: #888;
+  }
+  .phone-brand { font-size: 14px; font-weight: 800; color: var(--orange); }
+  .phone-balance {
+    background: var(--charcoal3);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .phone-balance-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .phone-balance-val { font-size: 28px; font-weight: 800; color: var(--white); }
+  .phone-balance-sub { font-size: 11px; color: #888; }
+  .phone-row {
+    display: flex;
+    justify-content: space-between;
+    background: var(--charcoal3);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .phone-pts { color: var(--orange); font-weight: 800; font-size: 18px; }
+  .phone-flight {
+    background: var(--charcoal3);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .phone-flight-route {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .phone-rewards {
+    background: var(--charcoal3);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+  .phone-reward-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    color: #aaa;
+  }
+  .phone-reward-row span:last-child { color: var(--orange); font-weight: 700; }
+  .phone-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .phone-nav-item {
+    background: var(--charcoal3);
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 10px;
+    border-radius: 8px;
+    color: #888;
+  }
+  .phone-nav-item.active { background: var(--orange); color: white; }
+
+  /* ── PRICING OPTIONS ── */
+  .pricing-card {
+    border: 2px solid var(--border);
+    padding: 28px;
+    position: relative;
+    border-radius: 2px;
+  }
+  .pricing-card.recommended {
+    border-color: var(--orange);
+  }
+  .recommended-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .price-big {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin: 12px 0 4px;
+  }
+  .price-sub { font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+
+  /* ── P&L CALCULATOR ── */
+  .calculator {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 40px;
+    border-top: 4px solid var(--orange);
+  }
+  .calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .preset-btn {
+    padding: 7px 14px;
+    border: 1px solid #444;
+    background: var(--charcoal2);
+    color: #ccc;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+  }
+  .slider-row {
+    margin-bottom: 24px;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 8px;
+  }
+  .slider-val { color: var(--orange); font-weight: 700; }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  @media (max-width: 700px) { .calc-results { grid-template-columns: 1fr 1fr; } }
+  .calc-result-card {
+    background: var(--charcoal2);
+    padding: 20px;
+    border-top: 3px solid;
+  }
+  .calc-result-card.rev { border-color: var(--orange); }
+  .calc-result-card.cost { border-color: #666; }
+  .calc-result-card.gross { border-color: #22c55e; }
+  .calc-result-card.fee { border-color: #3b82f6; }
+  .calc-result-card.net { border-color: #a855f7; }
+  .calc-result-card.share { border-color: var(--orange); }
+  .calc-result-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .calc-result-val { font-size: 26px; font-weight: 800; line-height: 1; }
+
+  /* ── ESIM PRICING ── */
+  .esim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+  @media (max-width: 700px) { .esim-grid { grid-template-columns: 1fr; } }
+  .esim-card {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--orange);
+    padding: 20px;
+  }
+  .esim-card h4 { margin-bottom: 14px; }
+  .esim-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .esim-price { font-weight: 700; color: var(--orange); }
+
+  /* ── INSURANCE TIERS ── */
+  .ins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+  @media (max-width: 700px) { .ins-grid { grid-template-columns: 1fr; } }
+  .ins-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+  .ins-card h4 { font-size: 18px; margin-bottom: 4px; }
+  .ins-price { font-size: 28px; font-weight: 900; color: var(--orange); margin: 10px 0; }
+  .ins-period { font-size: 13px; color: var(--text-light); }
+  .ins-features { list-style: none; margin-top: 14px; }
+  .ins-features li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; gap: 8px; }
+  .ins-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* ── USE CASES ── */
+  .uc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 700px) { .uc-grid { grid-template-columns: 1fr; } }
+  .uc-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+  }
+  .uc-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+
+  /* ── BUNDLE ── */
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (max-width: 800px) { .bundle-grid { grid-template-columns: 1fr 1fr; } }
+  .bundle-item {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--charcoal2);
+    border-top: 3px solid var(--orange);
+  }
+  .bundle-icon { font-size: 28px; margin-bottom: 8px; }
+  .bundle-name { font-size: 13px; color: var(--white); font-weight: 600; }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 70px 40px;
+  }
+  .contact-inner { max-width: 1100px; margin: 0 auto; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 36px;
+  }
+  @media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-person {
+    background: var(--charcoal2);
+    padding: 24px;
+    border-top: 3px solid var(--orange);
+  }
+  .contact-name { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .contact-role { color: var(--orange); font-size: 13px; margin-bottom: 14px; }
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--orange); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111;
+    color: #555;
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 13px;
+  }
+  footer strong { color: var(--orange); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: #fff3eb;
+    border-left: 4px solid var(--orange);
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .highlight-box.dark {
+    background: var(--charcoal2);
+    border-left-color: var(--orange);
+    color: #ccc;
+  }
+
+  /* ── ACTIVATION STEPS ── */
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  @media (max-width: 600px) { .steps-row { grid-template-columns: 1fr 1fr; } }
+  .step-box {
+    background: var(--light-gray);
+    padding: 20px 12px;
+    position: relative;
+  }
+  .step-num {
+    width: 30px; height: 30px;
+    background: var(--orange);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .step-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .step-desc { font-size: 12px; color: var(--text-light); }
+
+  /* ── STRUCTURE DIAGRAM ── */
+  .struct-box {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid var(--border);
+    background: var(--white);
+  }
+  .struct-box.highlight-struct {
+    border-color: var(--orange);
+    background: #fff3eb;
+  }
+  .struct-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+  .struct-name { font-size: 20px; font-weight: 800; }
+  .struct-sub { font-size: 13px; color: var(--text-mid); margin-top: 4px; }
+  .struct-arrow { font-size: 28px; color: var(--orange); display: flex; align-items: center; justify-content: center; }
+
+  /* ── PROJECTION TABLE ── */
+  .proj-tbl th { background: var(--orange); }
+  .proj-tbl .yr-col { font-weight: 700; color: var(--orange); }
+  .proj-tbl .highlight-row td { background: #fff3eb; font-weight: 700; }
+
+  /* ── ENGAGEMENT MODEL ── */
+  .engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+  }
+  @media (max-width: 800px) { .engagement-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ──────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">✈ FastJet Connected</div>
+  <a href="#mvno">MVNO</a>
+  <a href="#cvp">CVP</a>
+  <a href="#dsg">DSG</a>
+  <a href="#build">Platform</a>
+  <a href="#structure">Structure</a>
+  <a href="#vas">VAS</a>
+  <a href="#esim">eSIM</a>
+  <a href="#einsurer">eInsurer</a>
+  <a href="#pillars">Pillars</a>
+  <a href="#usecases">Use Cases</a>
+  <a href="#bundle">Bundle</a>
+  <a href="#packages">Packages</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ─── HERO ────────────────────────────────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">DSG MVNE × MTN × FastJet</div>
+    <h1>FASTJET<br><span>CONNECTED</span></h1>
+    <p class="hero-sub">Africa's Smart Airline MVNO</p>
+    <p class="hero-quote">"Backed by MTN. Built for Every Flight."</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">2M+</div>
+        <div class="hero-stat-label">Annual Passengers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">20–40%</div>
+        <div class="hero-stat-label">ARPU Lift Potential</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3×</div>
+        <div class="hero-stat-label">LTV with Bundles</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">150+</div>
+        <div class="hero-stat-label">eSIM Countries</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">8 wks</div>
+        <div class="hero-stat-label">Time to Launch</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SECTION 01 – MVNO FUNDAMENTALS ─────────────────────────────────── -->
+<section id="mvno">
+  <div class="section-label">Section 01 — MVNO Fundamentals</div>
+  <h2>What is an MVNO — and why does FastJet need one?</h2>
+  <p class="lead">A Mobile Virtual Network Operator (MVNO) is a telecoms service that runs on an existing network — in this case MTN — without owning radio infrastructure. FastJet owns the brand, the subscriber relationship, and the revenue. DSG runs everything else.</p>
+
+  <div class="grid-3" style="margin-top:32px;">
+    <div class="card">
+      <h4>📡 MTN — The Network</h4>
+      <p>Provides wholesale airtime, data and SMS capacity across 21 African markets. FastJet never touches a tower.</p>
+    </div>
+    <div class="card">
+      <h4>⚙️ DSG — The Engine</h4>
+      <p>Operates the MVNE platform: billing, SIM provisioning, porting, customer care systems, VAS integrations, reporting.</p>
+    </div>
+    <div class="card">
+      <h4>✈️ FastJet — The Brand</h4>
+      <p>Owns the SIM brand, go-to-market, passenger relationships, and earns a revenue share on every active subscriber.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <h3>Why do travel and airline brands launch MVNOs?</h3>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h4>📈 New Revenue Stream</h4>
+        <p>Earn on airtime, data, SMS and every VAS add-on — from every passenger who carries a FastJet SIM. No capex required.</p>
+      </div>
+      <div class="card">
+        <h4>🔒 Passenger Retention</h4>
+        <p>A SIM keeps the passenger in the FastJet ecosystem 365 days a year — not just when they're booking a flight.</p>
+      </div>
+      <div class="card">
+        <h4>📊 Behavioural Data</h4>
+        <p>Network usage data reveals travel intent, destination preferences and purchase behaviour — turning connectivity into intelligence.</p>
+      </div>
+      <div class="card">
+        <h4>🎁 Loyalty Differentiation</h4>
+        <p>Data spend becomes points. Flights unlock bundles. The SIM becomes the loyalty card passengers never leave home without.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px; overflow-x:auto;">
+    <h3>The Three-Party Model</h3>
+    <table class="tbl" style="margin-top:16px;">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Party</th>
+          <th>Responsibility</th>
+          <th>FastJet's Exposure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-gray">MNO</span></td>
+          <td><strong>MTN South Africa</strong></td>
+          <td>Network infrastructure, wholesale capacity, interconnect</td>
+          <td>None — wholesale agreement via DSG</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">MVNE</span></td>
+          <td><strong>DSG / Digital Mobile</strong></td>
+          <td>Billing, provisioning, SIM management, VAS stack, reporting</td>
+          <td>Monthly platform fee only</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-orange">MVNO</span></td>
+          <td><strong>FastJet</strong></td>
+          <td>Brand, marketing, passenger acquisition, go-to-market</td>
+          <td>Brand & commercial ownership — full revenue share</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div style="background:var(--light-gray); padding:0;"><div style="height:1px;background:var(--border);"></div></div>
+
+<!-- ─── CVP ─────────────────────────────────────────────────────────────── -->
+<section id="cvp" style="background:var(--charcoal); color:white; padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Customer Value Proposition</div>
+    <h2 style="color:white;">Your Flight. Your Data. Your FastJet.</h2>
+    <p style="color:#aaa; font-size:17px; margin-bottom:40px;">Every passenger carries a smartphone. The FastJet Connected SIM turns that device into a loyalty engine, a travel companion, and a revenue channel — all at once.</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="color:white; margin-bottom:20px;">What the passenger gets</h3>
+        <ul class="feat-list dark">
+          <li>FastJet-branded SIM with MTN network coverage</li>
+          <li>Zero-rated access to the FastJet booking app and website</li>
+          <li>Flight-milestone data rewards — book a flight, earn data</li>
+          <li>Destination eSIM activation at check-in — arrive connected</li>
+          <li>Real-time flight delay and gate change SMS alerts (zero-rated)</li>
+          <li>Tiered loyalty: Runway → Altitude → Apex tiers</li>
+          <li>Bundled travel insurance (eInsurer), device security (Bitdefender)</li>
+          <li>AI-personalised offers based on route and travel history</li>
+        </ul>
+      </div>
+      <div style="display:flex; justify-content:center; align-items:flex-start; padding-top:8px;">
+        <div class="phone-mockup">
+          <div class="phone-top">
+            <span>9:41</span>
+            <div class="phone-brand">✈ FastJet</div>
+            <span>▪▪▪ 5G</span>
+          </div>
+          <div class="phone-balance">
+            <div class="phone-balance-label">Data Balance</div>
+            <div class="phone-balance-val">6.2 GB</div>
+            <div class="phone-balance-sub">28 days remaining · Altitude Tier</div>
+          </div>
+          <div class="phone-row">
+            <div>
+              <div style="font-size:10px; color:#888;">Loyalty Points</div>
+              <div class="phone-pts">3,420 PTS</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px; color:#888;">Next tier</div>
+              <div style="font-size:12px; color:#aaa;">580 pts to Apex</div>
+            </div>
+          </div>
+          <div class="phone-flight">
+            <div style="font-size:10px; color:#888;">Next Flight</div>
+            <div class="phone-flight-route" style="color:var(--orange);">JNB → DAR</div>
+            <div style="color:#aaa; font-size:11px;">Departs 06:45 · Gate B12 · FN204</div>
+          </div>
+          <div class="phone-rewards">
+            <div style="font-size:10px; color:#888; margin-bottom:6px;">EARN ON THIS TRIP</div>
+            <div class="phone-reward-row"><span>✈ Flight booked</span><span>+500 pts</span></div>
+            <div class="phone-reward-row"><span>🏨 Hotel via FastJet</span><span>+250 pts</span></div>
+            <div class="phone-reward-row"><span>📱 Check-in</span><span>+50 pts</span></div>
+          </div>
+          <div class="phone-nav">
+            <div class="phone-nav-item active">Top Up</div>
+            <div class="phone-nav-item">Flights</div>
+            <div class="phone-nav-item">Shop</div>
+            <div class="phone-nav-item">Rewards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 02 – ABOUT DSG ──────────────────────────────────────────── -->
+<section id="dsg">
+  <div class="section-label">Section 02 — About DSG</div>
+  <h2>28 Years Building Digital Businesses Across Africa</h2>
+  <p class="lead">DSG is not a startup. It is a multi-division digital infrastructure group with deep Pan-African roots, operating across mobile, CX, cybersecurity, insurance and e-commerce — all of which plug directly into the FastJet MVNO.</p>
+
+  <div class="grid-4" style="margin-top:28px;">
+    <div class="card card-stat">
+      <div class="stat-val">28</div>
+      <div class="stat-label">Years in operation</div>
+    </div>
+    <div class="card card-stat">
+      <div class="stat-val">200+</div>
+      <div class="stat-label">Countries covered</div>
+    </div>
+    <div class="card card-stat">
+      <div class="stat-val">1,000+</div>
+      <div class="stat-label">CX seats</div>
+    </div>
+    <div class="card card-stat">
+      <div class="stat-val">7</div>
+      <div class="stat-label">Integrated divisions</div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px; overflow-x:auto;">
+    <h3>Seven Divisions — All Plugged Into FastJet Connected</h3>
+    <table class="tbl" style="margin-top:16px;">
+      <thead>
+        <tr>
+          <th>Division</th>
+          <th>What It Does</th>
+          <th>FastJet Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>MVNE</strong></td><td>Mobile Virtual Network Enablement platform</td><td>Core SIM operations, billing, provisioning</td></tr>
+        <tr><td><strong>CXG</strong></td><td>Omni-channel customer experience operations</td><td>FastJet passenger support (voice, WhatsApp, email)</td></tr>
+        <tr><td><strong>Digitalise</strong></td><td>Digital transformation and product development</td><td>FastJet PWA app build and maintenance</td></tr>
+        <tr><td><strong>BroadBrand</strong></td><td>Broadband and connectivity services</td><td>In-flight and airport Wi-Fi integration</td></tr>
+        <tr><td><strong>digitalmall.com</strong></td><td>E-commerce and device marketplace</td><td>Device finance and accessory offers for SIM holders</td></tr>
+        <tr><td><strong>Digital Resilience</strong></td><td>Cybersecurity and Bitdefender distribution</td><td>Bitdefender security bundle for passengers</td></tr>
+        <tr><td><strong>eInsurer</strong></td><td>Insurtech and cyber insurance</td><td>Travel and cyber insurance add-on for SIM holders</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── SECTION 03 – DIGITAL MOBILE PLATFORM ────────────────────────────── -->
+<section id="build" style="background:var(--light-gray); padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Section 03 — Digital Mobile Platform</div>
+    <h2>Your Own Airline MVNO in 8 Weeks</h2>
+    <p class="lead">DSG's Digital Mobile platform is a pre-built, fully integrated MVNE stack. FastJet doesn't build anything — it simply brands it, markets it, and earns from day one.</p>
+
+    <div class="grid-2" style="margin-top:28px;">
+      <div>
+        <h3>What FastJet owns</h3>
+        <ul class="feat-list">
+          <li>The FastJet Connected brand and SIM identity</li>
+          <li>The passenger relationship and loyalty data</li>
+          <li>The go-to-market strategy and pricing decisions</li>
+          <li>50% of net profit from every active subscriber</li>
+          <li>Full PWA app with FastJet branding</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What DSG manages</h3>
+        <ul class="feat-list">
+          <li>MTN wholesale agreement and network provisioning</li>
+          <li>SIM lifecycle management (activation, porting, RICA)</li>
+          <li>Billing, rating and invoice generation</li>
+          <li>All VAS integrations (Bitdefender, eSIM, eInsurer, Xanite)</li>
+          <li>Customer care operations via CXG</li>
+          <li>Regulatory compliance (POPIA, GDPR, ICASA)</li>
+          <li>Real-time analytics and BI dashboards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:32px;">
+      <strong>Platform Features:</strong> Co-branded or white-label · API-first architecture · Dual eSIM management (local + 150+ countries) · Pre-integrated VAS stack · Progressive Web App (iOS, Android, Desktop) · Real-time subscriber and revenue dashboard
+    </div>
+
+    <div class="grid-2" style="margin-top:32px;">
+      <div class="card">
+        <h4>💳 Setup & Timeline</h4>
+        <table class="tbl" style="margin-top:8px;">
+          <tr><td>Setup cost</td><td><strong style="color:var(--orange);">R250,000</strong> (once-off)</td></tr>
+          <tr><td>Go-live timeline</td><td><strong>8 weeks</strong></td></tr>
+          <tr><td>Monthly minimum</td><td><strong>R75,000</strong> or R7.50/sub</td></tr>
+          <tr><td>Network</td><td>MTN South Africa</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h4>📲 Dual eSIM Capability</h4>
+        <p>Every FastJet SIM holder can activate an international eSIM at check-in — covering 150+ countries with no roaming shock. Local SIM stays active. Travel eSIM activates automatically when the plane lands.</p>
+        <p style="margin-bottom:0;"><span class="pill">Local SIM</span><span class="pill">Travel eSIM</span><span class="pill">150+ Countries</span><span class="pill">OTA Activation</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STRUCTURE ────────────────────────────────────────────────────────── -->
+<section id="structure">
+  <div class="section-label">Entity Structure</div>
+  <h2>FastJet Mobile (Pty) Ltd — 100% Airline-Owned</h2>
+  <p class="lead">The MVNO is structured as a wholly-owned entity under FastJet. DSG operates as the MVNE partner under a revenue-share and platform-fee commercial model.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap:16px; align-items:center; margin-top:32px; overflow-x:auto;">
+    <div class="struct-box">
+      <div class="struct-label">MNO</div>
+      <div class="struct-name">MTN South Africa</div>
+      <div class="struct-sub">Network & wholesale capacity</div>
+    </div>
+    <div class="struct-arrow">↔</div>
+    <div class="struct-box highlight-struct">
+      <div class="struct-label">MVNE</div>
+      <div class="struct-name">DSG / Digital Mobile</div>
+      <div class="struct-sub">Operations, billing, VAS, CX</div>
+    </div>
+    <div class="struct-arrow">↔</div>
+    <div class="struct-box" style="border-color:var(--orange); background:#fff3eb;">
+      <div class="struct-label">MVNO</div>
+      <div class="struct-name">FastJet Mobile (Pty) Ltd</div>
+      <div class="struct-sub">100% FastJet-owned · Brand & passengers</div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:28px;">
+    <strong>Commercial model:</strong> FastJet earns revenue share on every SIM activated under the FastJet Connected brand. Platform fee is capped at R75,000/month or R7.50 per active subscriber — whichever is greater. All net profit is split 50/50 after platform costs.
+  </div>
+
+  <div style="margin-top:32px; overflow-x:auto;">
+    <h3>Operations Resource Breakdown</h3>
+    <table class="tbl" style="margin-top:16px;">
+      <thead>
+        <tr><th>Function</th><th>Managed by DSG</th><th>FastJet Visibility</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SIM Provisioning & RICA</td><td>✅ Full ownership</td><td>Real-time dashboard</td></tr>
+        <tr><td>Billing & Revenue Assurance</td><td>✅ Full ownership</td><td>Monthly P&L reports</td></tr>
+        <tr><td>Customer Care (CXG)</td><td>✅ Managed service</td><td>CSAT & NPS dashboards</td></tr>
+        <tr><td>VAS Integration & Management</td><td>✅ Pre-integrated</td><td>Per-service revenue reporting</td></tr>
+        <tr><td>Regulatory & Compliance</td><td>✅ POPIA/GDPR/ICASA</td><td>Compliance certificates</td></tr>
+        <tr><td>Brand & Marketing</td><td>FastJet-led</td><td>✅ Full control</td></tr>
+        <tr><td>Commercial Strategy & Pricing</td><td>Collaborative</td><td>✅ FastJet decision rights</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── SECTION 04 – VAS ─────────────────────────────────────────────────── -->
+<section id="vas" style="background:var(--charcoal); color:white; padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Section 04 — Value-Added Services</div>
+    <h2 style="color:white;">The VAS Stack — Where the Margin Lives</h2>
+    <p style="color:#aaa; font-size:17px; margin-bottom:32px;">Connectivity alone delivers a thin margin. The VAS layer is where FastJet Connected builds real revenue density — stacking multiple revenue streams on a single SIM.</p>
+
+    <div style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Solution</th>
+            <th>Monthly Fee</th>
+            <th>FastJet Angle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--orange);">Cybersecurity</strong></td>
+            <td>Bitdefender (#1 globally ranked)</td>
+            <td>R15–R25/month</td>
+            <td>Standard SIM bundle inclusion</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Travel Insurance</strong></td>
+            <td>eInsurer cyber + travel coverage</td>
+            <td>R9.99–R29.99/month</td>
+            <td>Upsell at booking &amp; check-in</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Travel eSIM</strong></td>
+            <td>Global roaming in 150+ countries</td>
+            <td>Usage-based</td>
+            <td>Activate at destination gate</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Device Finance</strong></td>
+            <td>12 &amp; 24-month smartphone plans</td>
+            <td>Per plan</td>
+            <td>Crew &amp; frequent flyer benefits</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">AI Personalisation</strong></td>
+            <td>PersAIc recommendation engine</td>
+            <td>Per subscriber</td>
+            <td>Route-based &amp; travel-intent offers</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Loyalty Platform</strong></td>
+            <td>Xanite CVM &amp; gamified rewards</td>
+            <td>Included</td>
+            <td>Runway / Altitude / Apex tiers</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Customer Care</strong></td>
+            <td>CXG omni-channel support</td>
+            <td>Included</td>
+            <td>Voice, WhatsApp, email, chat</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange);">Passenger Analytics</strong></td>
+            <td>CDR-driven behavioural intelligence</td>
+            <td>Included</td>
+            <td>Route preference &amp; churn prediction</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bitdefender Deep Dive -->
+    <div style="margin-top:50px;">
+      <h3 style="color:white; margin-bottom:4px;">🛡️ Bitdefender — Mobile Security for Every Passenger</h3>
+      <p style="color:#aaa; margin-bottom:20px;">The world's #1 ranked cybersecurity platform, pre-integrated into the FastJet Connected SIM. Passengers stay safe on public airport Wi-Fi, hotel networks, and while roaming internationally.</p>
+      <div class="grid-2">
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Multi-Access Security Suite</h4>
+          <p style="color:#ccc; font-size:13px;">Protection across up to 5 devices. Malware, phishing, ransomware and VPN protection for the whole journey.</p>
+          <div style="font-size:28px; font-weight:900; color:var(--orange); margin:12px 0 4px;">R25<span style="font-size:14px; font-weight:400; color:#888;">/month</span></div>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Parental Controls Add-on</h4>
+          <p style="color:#ccc; font-size:13px;">Screen time management, content filtering and location tracking for families on the move. Per child device.</p>
+          <div style="font-size:28px; font-weight:900; color:var(--orange); margin:12px 0 4px;">R15<span style="font-size:14px; font-weight:400; color:#888;">/month</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PersAIc Deep Dive -->
+    <div style="margin-top:44px;">
+      <h3 style="color:white; margin-bottom:4px;">🤖 PersAIc — AI Personalisation Engine</h3>
+      <p style="color:#aaa; margin-bottom:20px;">Real-time, route-aware personalisation across the FastJet PWA, SMS and WhatsApp. Every offer is triggered by actual travel behaviour — destination, frequency, travel class, ancillary spend.</p>
+      <div class="grid-3">
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Real-Time Triggers</h4>
+          <p style="color:#ccc; font-size:13px;">Offers fire at the right moment — check-in, departure gate, landing. POPIA &amp; GDPR compliant.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Route-Based Offers</h4>
+          <p style="color:#ccc; font-size:13px;">A passenger flying JNB→LHR gets a European eSIM offer. A domestic commuter gets a data top-up deal. All automated.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Per-Subscriber Pricing</h4>
+          <p style="color:#ccc; font-size:13px;">Low per-subscriber monthly cost. Revenue uplift from personalised offers typically delivers 15–25% ARPU increase.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Xanite Deep Dive -->
+    <div style="margin-top:44px;">
+      <h3 style="color:white; margin-bottom:4px;">🏆 Xanite — Loyalty &amp; Customer Value Management</h3>
+      <p style="color:#aaa; margin-bottom:20px;">Xanite powers the Runway / Altitude / Apex loyalty tiers — gamified, CDR-driven, and deeply integrated with FastJet's flight and ancillary ecosystem.</p>
+      <div class="grid-2">
+        <div class="card-dark">
+          <h4 style="color:white;">How FastJet Passengers Earn</h4>
+          <ul style="list-style:none; margin-top:10px;">
+            <li style="padding:7px 0; border-bottom:1px solid #333; color:#ccc; font-size:13px;">✈️ Book a flight → <strong style="color:var(--orange);">+500 pts</strong></li>
+            <li style="padding:7px 0; border-bottom:1px solid #333; color:#ccc; font-size:13px;">🏨 Book a hotel via FastJet → <strong style="color:var(--orange);">+250 pts</strong></li>
+            <li style="padding:7px 0; border-bottom:1px solid #333; color:#ccc; font-size:13px;">💳 Data top-up → <strong style="color:var(--orange);">+100 pts per R50</strong></li>
+            <li style="padding:7px 0; border-bottom:1px solid #333; color:#ccc; font-size:13px;">📱 Online check-in → <strong style="color:var(--orange);">+50 pts</strong></li>
+            <li style="padding:7px 0; color:#ccc; font-size:13px;">🚗 Car hire add-on → <strong style="color:var(--orange);">+150 pts</strong></li>
+          </ul>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:white;">Tier Benefits</h4>
+          <table class="tbl" style="margin-top:10px; font-size:12px;">
+            <tr><th style="background:#333;">Tier</th><th style="background:#333;">Threshold</th><th style="background:#333;">Benefit</th></tr>
+            <tr><td style="color:var(--orange); font-weight:700;">Runway</td><td>0–999 pts</td><td>5% data bonus on top-up</td></tr>
+            <tr><td style="color:var(--orange); font-weight:700;">Altitude</td><td>1,000–4,999</td><td>10% data bonus + priority care</td></tr>
+            <tr><td style="color:var(--orange); font-weight:700;">Apex</td><td>5,000+ pts</td><td>20% bonus + free eSIM activation</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CXG Deep Dive -->
+    <div style="margin-top:44px;">
+      <h3 style="color:white; margin-bottom:4px;">🎧 CXG — Omni-Channel Passenger Support</h3>
+      <p style="color:#aaa; margin-bottom:20px;">DSG's CXG division operates 1,000+ customer experience seats across Africa. FastJet passengers receive branded support on every channel — without FastJet hiring a single agent.</p>
+      <div class="grid-4">
+        <div class="card-dark" style="text-align:center; padding:18px 12px;">
+          <div style="font-size:24px; margin-bottom:8px;">📞</div>
+          <div style="color:white; font-weight:700; font-size:13px;">Voice</div>
+          <div style="color:#888; font-size:12px;">Inbound &amp; outbound call centre</div>
+        </div>
+        <div class="card-dark" style="text-align:center; padding:18px 12px;">
+          <div style="font-size:24px; margin-bottom:8px;">💬</div>
+          <div style="color:white; font-weight:700; font-size:13px;">WhatsApp</div>
+          <div style="color:#888; font-size:12px;">Automated + live agent</div>
+        </div>
+        <div class="card-dark" style="text-align:center; padding:18px 12px;">
+          <div style="font-size:24px; margin-bottom:8px;">📧</div>
+          <div style="color:white; font-weight:700; font-size:13px;">Email &amp; Chat</div>
+          <div style="color:#888; font-size:12px;">SLA-driven ticketing</div>
+        </div>
+        <div class="card-dark" style="text-align:center; padding:18px 12px;">
+          <div style="font-size:24px; margin-bottom:8px;">📊</div>
+          <div style="color:white; font-weight:700; font-size:13px;">BI Dashboards</div>
+          <div style="color:#888; font-size:12px;">Real-time CSAT &amp; NPS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PWA Platform -->
+    <div style="margin-top:44px;">
+      <h3 style="color:white; margin-bottom:4px;">📱 FastJet Connected PWA — The Passenger Super-App</h3>
+      <p style="color:#aaa; margin-bottom:20px;">A branded Progressive Web App that works on iOS, Android, and desktop — no App Store approval required. Passengers manage their SIM, book flights, earn loyalty points, and access all VAS from one interface.</p>
+      <div class="grid-3">
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Setup</h4>
+          <div style="font-size:24px; font-weight:900; color:white; margin:8px 0;">R100,000</div>
+          <div style="color:#888; font-size:12px;">One-off build &amp; brand integration</div>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Monthly Retainer</h4>
+          <div style="font-size:24px; font-weight:900; color:white; margin:8px 0;">R70,000</div>
+          <div style="color:#888; font-size:12px;">30 hrs/month dev, hosting, support</div>
+        </div>
+        <div class="card-dark">
+          <h4 style="color:var(--orange);">Tech Stack</h4>
+          <p style="color:#ccc; font-size:13px; margin-top:8px;">PWA · iOS + Android + Desktop · API-first · Real-time data sync · POPIA compliant</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ESIM DEEP DIVE ────────────────────────────────────────────────────── -->
+<section id="esim">
+  <div class="section-label">eSIM Deep Dive</div>
+  <h2>Travel eSIM — Connected From Gate to Destination</h2>
+  <p class="lead">FastJet passengers activate a destination eSIM at check-in, arrive connected, and never roam on expensive home-network rates. The local FastJet SIM stays active. The eSIM handles the destination country.</p>
+
+  <div class="grid-3" style="margin-top:28px;">
+    <div class="card" style="border-top-color:var(--orange);">
+      <h4>✈️ Outbound SA Traveller eSIM</h4>
+      <p style="font-size:13px;">FastJet passengers flying internationally get a destination eSIM offer at booking confirmation and again at online check-in. Activated OTA before departure.</p>
+    </div>
+    <div class="card">
+      <h4>🌍 Inbound International Tourist eSIM</h4>
+      <p style="font-size:13px;">Sold at FastJet arrival gates and partner forex counters. Tourists landing at FastJet destinations are immediately connected on MTN's network.</p>
+    </div>
+    <div class="card">
+      <h4>🏢 Corporate Roaming eSIM</h4>
+      <p style="font-size:13px;">Postpaid plans for corporate travel managers. Centrally billed, MDM-compatible, usage reporting per employee per trip.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px; margin-bottom:8px;">Activation — 4 Steps, Seconds to Connect</h3>
+  <div class="steps-row">
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div class="step-title">Open FastJet App</div>
+      <div class="step-desc">Navigate to Travel eSIM in the passenger portal</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div class="step-title">Choose Destination Pack</div>
+      <div class="step-desc">Select country/region and data bundle size</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div class="step-title">Instant OTA Push</div>
+      <div class="step-desc">eSIM delivered over-the-air to compatible device</div>
+    </div>
+    <div class="step-box">
+      <div class="step-num">4</div>
+      <div class="step-title">Connected</div>
+      <div class="step-desc">Auto-activates on landing. Local SIM stays active.</div>
+    </div>
+  </div>
+
+  <div class="esim-grid" style="margin-top:32px;">
+    <div class="esim-card">
+      <h4>🌍 Africa Bundles</h4>
+      <div class="esim-row"><span>1 GB</span><span class="esim-price">R99</span></div>
+      <div class="esim-row"><span>3 GB</span><span class="esim-price">R199</span></div>
+      <div class="esim-row"><span>5 GB</span><span class="esim-price">R349</span></div>
+    </div>
+    <div class="esim-card">
+      <h4>🌍 Europe / UK Bundles</h4>
+      <div class="esim-row"><span>1 GB</span><span class="esim-price">R149</span></div>
+      <div class="esim-row"><span>3 GB</span><span class="esim-price">R299</span></div>
+      <div class="esim-row"><span>5 GB</span><span class="esim-price">R499</span></div>
+    </div>
+    <div class="esim-card">
+      <h4>🌐 Global Bundles</h4>
+      <div class="esim-row"><span>500 MB</span><span class="esim-price">R129</span></div>
+      <div class="esim-row"><span>1 GB</span><span class="esim-price">R199</span></div>
+      <div class="esim-row"><span>3 GB</span><span class="esim-price">R399</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px; overflow-x:auto;">
+    <h3>Distribution Channels</h3>
+    <table class="tbl" style="margin-top:16px;">
+      <thead>
+        <tr><th>Channel</th><th>Product Offered</th><th>Trigger Moment</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FastJet.com booking flow</td><td>Outbound eSIM upsell</td><td>Post-payment confirmation</td></tr>
+        <tr><td>Online &amp; kiosk check-in</td><td>Destination eSIM activation</td><td>24hrs before departure</td></tr>
+        <tr><td>Airport forex counters</td><td>Inbound tourist SIM + forex bundle</td><td>Arrival gate</td></tr>
+        <tr><td>FastJet PWA app</td><td>Full eSIM portfolio</td><td>Any time</td></tr>
+        <tr><td>Corporate travel portal</td><td>Corporate roaming plans</td><td>Trip booking by manager</td></tr>
+        <tr><td>Travel agents &amp; OTAs</td><td>Bundled eSIM with flight packages</td><td>Package confirmation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── EINSURER ───────────────────────────────────────────────────────────── -->
+<section id="einsurer" style="background:var(--light-gray); padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">eInsurer — Personal Cyber &amp; Travel Insurance</div>
+    <h2>Every FastJet Passenger Deserves to Fly Protected</h2>
+    <p class="lead">eInsurer embeds travel and cyber insurance directly into the FastJet SIM experience. Passengers opt in at booking, at check-in, or through the app — with coverage starting immediately.</p>
+
+    <div class="ins-grid">
+      <div class="ins-card">
+        <h4>MEGA</h4>
+        <div class="ins-price">R9.99</div>
+        <div class="ins-period">per month</div>
+        <ul class="ins-features">
+          <li>Fund theft protection</li>
+          <li>Digital wallet fraud cover</li>
+          <li>Card transaction protection</li>
+        </ul>
+      </div>
+      <div class="ins-card" style="border: 2px solid var(--orange);">
+        <h4>GIGA <span class="badge badge-orange" style="font-size:10px; vertical-align:middle;">Popular</span></h4>
+        <div class="ins-price">R19.99</div>
+        <div class="ins-period">per month</div>
+        <ul class="ins-features">
+          <li>Everything in MEGA</li>
+          <li>Identity theft cover</li>
+          <li>Cyberbullying protection</li>
+          <li>SIM swap fraud cover</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h4>TERA</h4>
+        <div class="ins-price">R29.99</div>
+        <div class="ins-period">per month</div>
+        <ul class="ins-features">
+          <li>Everything in GIGA</li>
+          <li>Ransomware cover</li>
+          <li>Data loss protection</li>
+          <li>Trauma counselling</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:28px;">
+      <strong>FastJet integration:</strong> Offer MEGA tier as a default bundle inclusion for Altitude and Apex tier passengers. Upsell GIGA/TERA at check-in via the FastJet app. DSG/eInsurer handles all claims processing — zero operational burden on FastJet.
+    </div>
+  </div>
+</section>
+
+<!-- ─── CORE MVP PILLARS ──────────────────────────────────────────────────── -->
+<section id="pillars">
+  <div class="section-label">Core MVP Pillars</div>
+  <h2>Five Strategic Pillars of the FastJet MVNO</h2>
+  <p class="lead">The FastJet Connected platform is not just a SIM. It is a five-pillar strategy to embed DSG's digital infrastructure into every stage of the passenger lifecycle.</p>
+
+  <ol class="num-list" style="margin-top:28px;">
+    <li>
+      <strong>Flight-Integrated Connectivity</strong>
+      <p style="font-size:14px; color:var(--text-mid); margin:0;">Zero-rated FastJet booking app and website for all SIM holders. In-flight data notifications, lounge access rewards tied to data spend thresholds. Connectivity is part of the fare — not a friction point.</p>
+    </li>
+    <li>
+      <strong>365-Day Passenger Engagement</strong>
+      <p style="font-size:14px; color:var(--text-mid); margin:0;">Real-time gate change and delay SMS alerts (zero-rated). Destination weather, currency and travel tips pushed before departure. Loyalty rewards earned between flights — not just on them.</p>
+    </li>
+    <li>
+      <strong>Loyalty, Retention &amp; Lifetime Value</strong>
+      <p style="font-size:14px; color:var(--text-mid); margin:0;">Runway / Altitude / Apex tiered rewards deeply integrated with the FastJet frequent flyer programme. SIM data spend translates into flight miles. Flight bookings unlock data bonuses. The SIM becomes the loyalty card.</p>
+    </li>
+    <li>
+      <strong>Inbound Tourism &amp; Airport Activation</strong>
+      <p style="font-size:14px; color:var(--text-mid); margin:0;">International tourists arrive at FastJet destinations and immediately receive a FastJet Connected SIM at the gate. Bundled with forex, local data, and ground transport offers. Revenue from inbound passengers who never previously had a relationship with FastJet.</p>
+    </li>
+    <li>
+      <strong>Passenger Data Intelligence</strong>
+      <p style="font-size:14px; color:var(--text-mid); margin:0;">CDR-driven behavioural analytics reveal travel intent, route preference, and spend patterns. Predictive churn models identify passengers likely to switch airlines. Hyper-targeted offers convert data into incremental ancillary revenue for FastJet.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ─── TEN USE CASES ─────────────────────────────────────────────────────── -->
+<section id="usecases" style="background:var(--light-gray); padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Ten Use Cases</div>
+    <h2>10 Ways FastJet MVNO Creates Value</h2>
+    <p class="lead">Each use case represents a distinct revenue or retention opportunity embedded directly in the FastJet Connected platform.</p>
+
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="uc-num">01</div>
+        <div>
+          <strong>Connected SIM — Core Engagement</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Every FastJet passenger with a SIM is in the ecosystem. Airtime and data spend earns loyalty points. The SIM is the foundation of every other use case.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">02</div>
+        <div>
+          <strong>Flight Booking Platform Integration</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Zero-rated FastJet.com access for all SIM holders. Booking milestones trigger data rewards. The SIM incentivises booking directly — reducing OTA commission leakage.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">03</div>
+        <div>
+          <strong>Real-Time Flight Tracking &amp; Alerts</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Gate changes, delays, and boarding calls delivered via zero-rated SMS. Passengers who experience fewer surprises are passengers who come back.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">04</div>
+        <div>
+          <strong>Leisure &amp; Holiday Segment</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Leisure bundles tied to holiday packages — hotel, car hire, travel insurance in one SIM-linked offer. Passengers book more when friction is removed.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">05</div>
+        <div>
+          <strong>Crew &amp; Staff Connectivity</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">FastJet cabin and ground crew receive a staff SIM as an employment benefit. Reduces cost of living, improves retention, and puts DSG's infrastructure to work internally.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">06</div>
+        <div>
+          <strong>Inbound Tourist Connectivity</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">International tourists arriving on FastJet flights receive a SIM at the gate. Bundled with forex, local transport and destination data. Monetises passengers beyond the seat revenue.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">07</div>
+        <div>
+          <strong>Airport Retail &amp; Forex Activation</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">SIM-linked offers at airport retail, forex counters and F&amp;B partners. Data spend unlocks discounts at partner outlets. The SIM becomes the airport loyalty card.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">08</div>
+        <div>
+          <strong>Trade Partner &amp; OTA Network</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Travel agents and online travel agencies distribute FastJet Connected SIMs as a premium add-on to flight packages. Commission model for trade partners drives distribution at no cost to FastJet.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">09</div>
+        <div>
+          <strong>Loyalty &amp; Behaviour-Driven Engagement</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Xanite CVM platform segments passengers by travel frequency, route, and spend. CDR triggers fire personalised offers at the optimal moment. Churn is predicted before it happens.</p>
+        </div>
+      </div>
+      <div class="uc-card">
+        <div class="uc-num">10</div>
+        <div>
+          <strong>Passenger Data Intelligence Platform</strong>
+          <p style="font-size:13px; margin:4px 0 0; color:var(--text-mid);">Network data reveals what passengers do between flights. Route preference, destination repeat rates, ancillary spend propensity. The SIM turns FastJet into a data-led airline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VALUE BUNDLE ──────────────────────────────────────────────────────── -->
+<section id="bundle" style="background:var(--charcoal); color:white; padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Day-One Value Bundle</div>
+    <h2 style="color:white;">Everything Included From Day One</h2>
+    <p style="color:#aaa; font-size:17px; margin-bottom:36px;">FastJet Connected launches with a fully-loaded VAS stack pre-integrated into the platform. No phased rollout. No waiting for features. Everything is live at commercial launch.</p>
+    <div class="bundle-grid">
+      <div class="bundle-item"><div class="bundle-icon">📡</div><div class="bundle-name">Mobile Data &amp; Voice</div></div>
+      <div class="bundle-item"><div class="bundle-icon">🛡️</div><div class="bundle-name">Bitdefender Security</div></div>
+      <div class="bundle-item"><div class="bundle-icon">🌍</div><div class="bundle-name">Travel eSIM (150+ countries)</div></div>
+      <div class="bundle-item"><div class="bundle-icon">🔒</div><div class="bundle-name">eInsurer Cyber Cover</div></div>
+      <div class="bundle-item"><div class="bundle-icon">📊</div><div class="bundle-name">Passenger Analytics</div></div>
+      <div class="bundle-item"><div class="bundle-icon">📱</div><div class="bundle-name">FastJet Branded PWA</div></div>
+      <div class="bundle-item"><div class="bundle-icon">🏆</div><div class="bundle-name">Runway / Altitude / Apex Rewards</div></div>
+      <div class="bundle-item"><div class="bundle-icon">💰</div><div class="bundle-name">50/50 Net Profit Share</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PACKAGES ──────────────────────────────────────────────────────────── -->
+<section id="packages">
+  <div class="section-label">Package Portfolio</div>
+  <h2>Six FastJet Connected Packages</h2>
+  <p class="lead">A package for every passenger segment — from the frequent corporate flyer to the inbound tourist arriving at a FastJet destination for the first time.</p>
+
+  <div style="overflow-x:auto; margin-top:28px;">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>Target Segment</th>
+          <th>Core Offering</th>
+          <th>Key VAS Inclusions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>FastJet Corporate Connect</strong></td>
+          <td>Business travellers &amp; corporate accounts</td>
+          <td>Zero-rated booking portal, corporate SIM dashboard, MDM integration</td>
+          <td>Bitdefender, corporate eSIM, CXG support</td>
+        </tr>
+        <tr>
+          <td><strong>FastJet Leisure Fly Bundle</strong></td>
+          <td>Leisure &amp; holiday passengers</td>
+          <td>Holiday data bundles, destination tools, airport Wi-Fi top-ups</td>
+          <td>eInsurer MEGA, PersAIc offers, Xanite rewards</td>
+        </tr>
+        <tr>
+          <td><strong>FastJet Travel eSIM</strong></td>
+          <td>International &amp; frequent flyers</td>
+          <td>Global data roaming in 150+ countries, dual eSIM activation at check-in</td>
+          <td>Africa, Europe, Global bundles; OTA activation</td>
+        </tr>
+        <tr>
+          <td><strong>FastJet Inbound Connect</strong></td>
+          <td>International tourists arriving on FastJet</td>
+          <td>Arrival gate SIM pack, forex bundle, destination content</td>
+          <td>Local data, forex partner offers, tourist guides</td>
+        </tr>
+        <tr>
+          <td><strong>FastJet Crew &amp; Staff Connect</strong></td>
+          <td>Cabin crew, ground staff, employees</td>
+          <td>Staff SIM as employment benefit, family plan options</td>
+          <td>Parental controls, device finance, loyalty rewards</td>
+        </tr>
+        <tr>
+          <td><strong>FastJet Partner Connect</strong></td>
+          <td>Travel agents, OTAs, trade partners</td>
+          <td>Agent SIM distribution with commission model, branded bundles</td>
+          <td>Agent dashboard, bulk SIM management, co-branded offers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Employee Value Prop -->
+  <div style="margin-top:50px;">
+    <h3>Crew &amp; Staff Value Proposition</h3>
+    <p style="margin-bottom:20px;">The FastJet Crew &amp; Staff Connect package does more than reduce comms costs — it builds crew loyalty, supports wellbeing, and positions FastJet as an employer that invests in its people.</p>
+    <div style="overflow-x:auto;">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Pillar</th>
+            <th>Benefit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--orange); font-weight:900; font-size:18px;">01</td><td><strong>Reduce Cost of Living</strong></td><td>Subsidised or free SIM as part of employment package. Data costs eliminated for crew on-duty comms.</td></tr>
+          <tr><td style="color:var(--orange); font-weight:900; font-size:18px;">02</td><td><strong>Reward Right Behaviour</strong></td><td>Loyalty points for on-time check-ins, safety compliance milestones, positive passenger feedback scores.</td></tr>
+          <tr><td style="color:var(--orange); font-weight:900; font-size:18px;">03</td><td><strong>Unified Staff Super-App</strong></td><td>Crew access rosters, comms, and benefits from one FastJet-branded PWA. Reduces fragmented tooling.</td></tr>
+          <tr><td style="color:var(--orange); font-weight:900; font-size:18px;">04</td><td><strong>Safer Workforce</strong></td><td>Bitdefender on all crew devices. Parental controls for families. Cyber insurance included in staff plan.</td></tr>
+          <tr><td style="color:var(--orange); font-weight:900; font-size:18px;">05</td><td><strong>Data-Driven HR Intelligence</strong></td><td>Anonymised usage data informs HR strategy — comms patterns, engagement signals, retention risk flags.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING / ENGAGEMENT MODEL ───────────────────────────────────────── -->
+<section id="pricing" style="background:var(--light-gray); padding:70px 40px; max-width:none;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">MVNE Engagement Model</div>
+    <h2>Three Ways to Partner with DSG</h2>
+    <p class="lead">DSG offers three engagement models. For FastJet, <strong>Option B — Digital Mobile Partnership</strong> is the recommended path: lowest cost, fastest time to market, full brand ownership, zero infrastructure risk.</p>
+
+    <div class="engagement-grid">
+      <div class="pricing-card">
+        <h4>Option A</h4>
+        <p style="font-size:13px; color:var(--text-light);">Full MVNO — Managed Service</p>
+        <div class="price-big">R2.7M</div>
+        <div class="price-sub">Setup cost</div>
+        <table class="tbl" style="margin-top:0; font-size:13px;">
+          <tr><td>Timeline</td><td>6 months</td></tr>
+          <tr><td>Monthly fee</td><td>R400,000/month</td></tr>
+          <tr><td>Per sub fee</td><td>R12/subscriber</td></tr>
+        </table>
+        <p style="font-size:12px; color:var(--text-light); margin-top:12px;">Full-spectrum MVNO with dedicated infrastructure. Maximum control, maximum investment.</p>
+      </div>
+
+      <div class="pricing-card recommended">
+        <div class="recommended-badge">✓ Recommended</div>
+        <h4>Option B</h4>
+        <p style="font-size:13px; color:var(--orange);">Digital Mobile Partnership</p>
+        <div class="price-big">R250K</div>
+        <div class="price-sub">Setup cost (once-off)</div>
+        <table class="tbl" style="margin-top:0; font-size:13px;">
+          <tr><td>Timeline</td><td><strong>8 weeks</strong></td></tr>
+          <tr><td>Monthly fee</td><td><strong>R75,000/month</strong></td></tr>
+          <tr><td>Per sub fee</td><td><strong>R7.50/subscriber</strong></td></tr>
+        </table>
+        <p style="font-size:12px; color:var(--text-mid); margin-top:12px;">Fastest path to market. Pre-built platform. Full FastJet branding. DSG operates everything. <strong>This is the right model for FastJet.</strong></p>
+      </div>
+
+      <div class="pricing-card">
+        <h4>Option C</h4>
+        <p style="font-size:13px; color:var(--text-light);">Technology Only</p>
+        <div class="price-big">Variable</div>
+        <div class="price-sub">Setup cost</div>
+        <table class="tbl" style="margin-top:0; font-size:13px;">
+          <tr><td>Timeline</td><td>6 months</td></tr>
+          <tr><td>Monthly fee</td><td>R200K–R400K/month</td></tr>
+          <tr><td>Per sub fee</td><td>R4.50–R12/subscriber</td></tr>
+        </table>
+        <p style="font-size:12px; color:var(--text-light); margin-top:12px;">Platform licence only. FastJet builds and operates its own team. Higher ongoing cost, more internal overhead.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:50px;">
+      <h3>8-Week Launch Timeline (Option B)</h3>
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-week">Week 1</div>
+            <div class="tl-title">Project Kick-off</div>
+            <div class="tl-desc">Governance, stakeholder alignment, project charter sign-off</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 2</div>
+            <div class="tl-title">Requirements &amp; Design</div>
+            <div class="tl-desc">Brand guidelines, package design, VAS selection, UX flows</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 3</div>
+            <div class="tl-title">Platform Configuration</div>
+            <div class="tl-desc">Billing setup, SIM provisioning, MTN integration, VAS activation</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 4</div>
+            <div class="tl-title">Testing &amp; UAT</div>
+            <div class="tl-desc">End-to-end testing, POPIA/ICASA compliance validation, QA sign-off</div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-week">Week 5</div>
+            <div class="tl-title">Training &amp; Onboarding</div>
+            <div class="tl-desc">FastJet staff training, CXG agent briefing, channel partner enablement</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 6</div>
+            <div class="tl-title">Go-Live Preparation</div>
+            <div class="tl-desc">Soft launch with staff SIMs, final checks, marketing material approval</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 7</div>
+            <div class="tl-title">Commercial Launch</div>
+            <div class="tl-desc">Passenger-facing activation, airport gate deployment, digital campaign live</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 8+</div>
+            <div class="tl-title">Operate &amp; Optimise</div>
+            <div class="tl-desc">Monthly P&amp;L reporting, CVM campaigns, VAS upsell optimisation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINANCIAL PROJECTIONS ────────────────────────────────────────────── -->
+<section style="padding:70px 40px; max-width:1100px; margin:0 auto;">
+  <div class="section-label">Financial Projections</div>
+  <h2>5-Year P&amp;L Outlook</h2>
+  <p class="lead">Blended ARPU of <strong>R127/month</strong> (ex VAT) · Gross margin of <strong>24.2%</strong> · Net profit split <strong>50/50</strong> between FastJet and DSG.</p>
+
+  <div style="overflow-x:auto; margin-top:28px;">
+    <table class="tbl proj-tbl">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Active Subscribers</th>
+          <th>Annual Revenue</th>
+          <th>Wholesale Cost</th>
+          <th>Gross Profit</th>
+          <th>Platform Fee</th>
+          <th>Net Profit</th>
+          <th>Per Party (50/50)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="yr-col">Year 1</td>
+          <td>12,700</td>
+          <td>R12.7M</td>
+          <td>R9.6M</td>
+          <td>R3.1M</td>
+          <td>R0.9M</td>
+          <td>R2.2M</td>
+          <td>R1.1M</td>
+        </tr>
+        <tr>
+          <td class="yr-col">Year 2</td>
+          <td>25,000</td>
+          <td>R38.1M</td>
+          <td>R28.9M</td>
+          <td>R9.2M</td>
+          <td>R0.9M</td>
+          <td>R7.0M</td>
+          <td>R3.5M</td>
+        </tr>
+        <tr>
+          <td class="yr-col">Year 3</td>
+          <td>50,000</td>
+          <td>R76.2M</td>
+          <td>R57.7M</td>
+          <td>R18.4M</td>
+          <td>R0.9M</td>
+          <td>R14.1M</td>
+          <td>R7.0M</td>
+        </tr>
+        <tr>
+          <td class="yr-col">Year 4</td>
+          <td>75,000</td>
+          <td>R114.3M</td>
+          <td>R86.6M</td>
+          <td>R27.7M</td>
+          <td>R0.9M</td>
+          <td>R21.1M</td>
+          <td>R10.5M</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="yr-col">Year 5</td>
+          <td>100,000</td>
+          <td>R152.4M</td>
+          <td>R115.5M</td>
+          <td>R36.9M</td>
+          <td>R0.9M</td>
+          <td>R27.8M</td>
+          <td>R13.9M</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── P&L CALCULATOR ────────────────────────────────────────────────────── -->
+<div class="calculator">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Interactive P&amp;L Projector</div>
+    <h2 style="color:white; margin-bottom:8px;">Build Your Own FastJet MVNO Business Case</h2>
+    <p style="color:#aaa; margin-bottom:28px;">Adjust the active subscriber count and gross margin to see your numbers in real time.</p>
+
+    <div class="calc-presets">
+      <button class="preset-btn" onclick="setScenario(10000)">Conservative (10K)</button>
+      <button class="preset-btn" onclick="setScenario(25000)">Moderate (25K)</button>
+      <button class="preset-btn active" onclick="setScenario(50000)">Base (50K)</button>
+      <button class="preset-btn" onclick="setScenario(100000)">Target (100K)</button>
+      <button class="preset-btn" onclick="setScenario(300000)">Stretch (300K)</button>
+      <button class="preset-btn" onclick="setScenario(750000)">Full Fleet (750K)</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>Active FastJet Passengers (SIM holders)</span>
+        <span class="slider-val" id="sub-display">50,000</span>
+      </div>
+      <input type="range" id="sub-slider" min="1000" max="750000" step="1000" value="50000" oninput="updateCalc()">
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:#555; margin-top:4px;">
+        <span>1,000</span><span>750,000</span>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-label">
+        <span>Blended Gross Margin</span>
+        <span class="slider-val" id="margin-display">24.2%</span>
+      </div>
+      <input type="range" id="margin-slider" min="15" max="55" step="0.5" value="24.2" oninput="updateCalc()">
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:#555; margin-top:4px;">
+        <span>15%</span><span>55%</span>
+      </div>
+    </div>
+
+    <div class="calc-results">
+      <div class="calc-result-card rev">
+        <div class="calc-result-label">Annual Revenue</div>
+        <div class="calc-result-val" id="r-revenue" style="color:var(--orange);">—</div>
+      </div>
+      <div class="calc-result-card cost">
+        <div class="calc-result-label">Wholesale Cost</div>
+        <div class="calc-result-val" id="r-cost" style="color:#888;">—</div>
+      </div>
+      <div class="calc-result-card gross">
+        <div class="calc-result-label">Gross Profit</div>
+        <div class="calc-result-val" id="r-gross" style="color:#22c55e;">—</div>
+      </div>
+      <div class="calc-result-card fee">
+        <div class="calc-result-label">Platform Fee</div>
+        <div class="calc-result-val" id="r-fee" style="color:#3b82f6;">—</div>
+      </div>
+      <div class="calc-result-card net">
+        <div class="calc-result-label">Net Profit</div>
+        <div class="calc-result-val" id="r-net" style="color:#a855f7;">—</div>
+      </div>
+      <div class="calc-result-card share">
+        <div class="calc-result-label">FastJet Share (50%)</div>
+        <div class="calc-result-val" id="r-share" style="color:var(--orange);">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTACT ────────────────────────────────────────────────────────────── -->
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2 style="color:white;">Tell Us About the Airline, the Passenger, and the Ambition</h2>
+    <p style="color:#aaa; font-size:17px; max-width:640px;">FastJet is uniquely positioned to become Africa's first airline-native MVNO. DSG removes every technical and operational barrier — FastJet simply brands it, markets it, and earns.</p>
+
+    <div class="contact-grid">
+      <div class="contact-person">
+        <div class="contact-name">Jason Alexander</div>
+        <div class="contact-role">Sales Executive — MVNE</div>
+        <a href="mailto:jasona@mvne.co.za" class="contact-email">✉ jasona@mvne.co.za</a>
+      </div>
+      <div class="contact-person">
+        <div class="contact-name">Edward Wicks</div>
+        <div class="contact-role">Chief Commercial Officer — DSG</div>
+        <a href="mailto:edwardw@mvne.co.za" class="contact-email">✉ edwardw@mvne.co.za</a>
+      </div>
+    </div>
+
+    <div style="margin-top:32px; display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
+      <a href="mailto:support@dsg.co.za" style="color:#aaa; text-decoration:none; font-size:14px;">📧 support@dsg.co.za</a>
+      <a href="tel:+27117597000" style="color:#aaa; text-decoration:none; font-size:14px;">📞 +27 11 759 7000</a>
+      <a href="mailto:jasona@mvne.co.za" style="background:var(--orange); color:white; padding:12px 28px; text-decoration:none; font-weight:700; font-size:14px; letter-spacing:0.5px;">Start the Conversation →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>FastJet Connected</strong> — A MVNE / DSG initiative in partnership with MTN · June 2026 · <strong>#BuiltForEveryFlight</strong>
+</footer>
+
+<script>
+  const ARPU = 127;
+  const PLATFORM_FEE_ANNUAL = 900000;
+
+  function fmt(n) {
+    if (n >= 1e9) return 'R' + (n/1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return 'R' + (n/1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return 'R' + (n/1e3).toFixed(0) + 'K';
+    return 'R' + Math.round(n).toLocaleString();
+  }
+
+  function updateCalc() {
+    const subs = parseInt(document.getElementById('sub-slider').value);
+    const margin = parseFloat(document.getElementById('margin-slider').value) / 100;
+
+    document.getElementById('sub-display').textContent = subs.toLocaleString();
+    document.getElementById('margin-display').textContent = (margin * 100).toFixed(1) + '%';
+
+    const revenue = subs * ARPU * 12;
+    const gross = revenue * margin;
+    const cost = revenue - gross;
+    const platformFee = Math.max(PLATFORM_FEE_ANNUAL, subs * 7.5 * 12);
+    const net = gross - platformFee;
+    const share = Math.max(0, net / 2);
+
+    document.getElementById('r-revenue').textContent = fmt(revenue);
+    document.getElementById('r-cost').textContent = fmt(cost);
+    document.getElementById('r-gross').textContent = fmt(gross);
+    document.getElementById('r-fee').textContent = fmt(platformFee);
+    document.getElementById('r-net').textContent = net < 0 ? '−' + fmt(-net) : fmt(net);
+    document.getElementById('r-share').textContent = share > 0 ? fmt(share) : '—';
+  }
+
+  function setScenario(subs) {
+    document.getElementById('sub-slider').value = subs;
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    updateCalc();
+  }
+
+  updateCalc();
+
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--orange)' : '';
+    });
+  });
+</script>
+</body>
+</html>
